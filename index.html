@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGFA Mira 育成ロードマップ＆チェックリスト</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --paper: #ffffff;
+      --ink: #17202a;
+      --muted: #667085;
+      --line: #d9dee7;
+      --phase1: #1f77b4;
+      --phase2: #2ca02c;
+      --phase3: #ff9800;
+      --phase4: #7b61ff;
+      --danger: #d92d20;
+      --ok: #039855;
+      --soft-blue: #eaf4ff;
+      --soft-green: #ebf8ef;
+      --soft-orange: #fff4e5;
+      --soft-purple: #f1edff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      line-height: 1.65;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 28px;
+      background: var(--paper);
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(16, 24, 40, 0.08);
+    }
+
+    header {
+      border-bottom: 3px solid var(--ink);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.25;
+      margin: 0 0 8px;
+      letter-spacing: 0.02em;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin: 36px 0 14px;
+      padding-left: 12px;
+      border-left: 8px solid var(--ink);
+    }
+
+    h3 {
+      font-size: 18px;
+      margin: 18px 0 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .goal-box {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .goal-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fafafa;
+    }
+
+    .goal-card strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+      position: relative;
+    }
+
+    .phase {
+      border-radius: 20px;
+      padding: 16px;
+      border: 2px solid var(--line);
+      min-height: 300px;
+      position: relative;
+    }
+
+    .phase::after {
+      content: "→";
+      position: absolute;
+      top: 44%;
+      right: -19px;
+      font-size: 30px;
+      font-weight: 800;
+      color: #98a2b3;
+      z-index: 2;
+    }
+
+    .phase:last-child::after { content: ""; }
+
+    .p1 { background: var(--soft-blue); border-color: var(--phase1); }
+    .p2 { background: var(--soft-green); border-color: var(--phase2); }
+    .p3 { background: var(--soft-orange); border-color: var(--phase3); }
+    .p4 { background: var(--soft-purple); border-color: var(--phase4); }
+
+    .phase-label {
+      font-size: 13px;
+      color: #fff;
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .p1 .phase-label { background: var(--phase1); }
+    .p2 .phase-label { background: var(--phase2); }
+    .p3 .phase-label { background: var(--phase3); }
+    .p4 .phase-label { background: var(--phase4); }
+
+    .phase-title {
+      font-size: 21px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+
+    .phase-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 8px 0;
+    }
+
+    li { margin: 4px 0; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .box {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      background: #fff;
+    }
+
+    .box h3 { margin-top: 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 20px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f2f4f7;
+      text-align: left;
+      font-weight: 800;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .check-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .check-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    label {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--ok);
+    }
+
+    .danger {
+      border: 2px solid var(--danger);
+      background: #fff5f5;
+    }
+
+    .danger h3 { color: var(--danger); }
+
+    .score-panel {
+      position: sticky;
+      bottom: 0;
+      background: rgba(255,255,255,0.96);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 -8px 24px rgba(16, 24, 40, 0.08);
+      margin-top: 22px;
+    }
+
+    .bar-wrap {
+      flex: 1;
+      height: 14px;
+      background: #eaecf0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      transition: width 0.25s ease;
+    }
+
+    .print-btn, .reset-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .print-btn { background: var(--ink); color: white; }
+    .reset-btn { background: #eaecf0; color: var(--ink); }
+
+    .small-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .quote {
+      font-size: 20px;
+      font-weight: 900;
+      text-align: center;
+      border: 3px solid var(--ink);
+      padding: 14px;
+      border-radius: 16px;
+      margin-top: 18px;
+      background: #fff;
+    }
+
+    @media (max-width: 900px) {
+      .goal-box, .roadmap, .two-col, .checklist { grid-template-columns: 1fr; }
+      .phase::after { content: "↓"; right: 50%; top: auto; bottom: -32px; }
+      .phase { margin-bottom: 18px; }
+      .score-panel { flex-direction: column; align-items: stretch; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page {
+        max-width: none;
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 12mm;
+      }
+      .score-panel, .print-btn, .reset-btn { display: none; }
+      h2 { break-after: avoid; }
+      .phase, .box, .check-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>AGFA Mira 育成ロードマップ＆チェックリスト</h1>
+      <p class="subtitle">目的：属人化を防ぎ、10月の繁忙期までに「通常案件は自走・高リスク案件は相談できる」安定オペレーターを育成する。</p>
+      <div class="goal-box">
+        <div class="goal-card"><strong>対象者</strong>1名／AGFA Mira 実務未経験</div>
+        <div class="goal-card"><strong>到達目標</strong>通常案件を単独出力できる</div>
+        <div class="goal-card"><strong>運用方針</strong>低リスクは任せる／高額・初素材は相談</div>
+        <div class="goal-card"><strong>教育時間</strong>毎日30分＋週1回1時間</div>
+      </div>
+    </header>
+
+    <h2>1. 全体図解：4フェーズ育成ロードマップ</h2>
+    <section class="roadmap">
+      <article class="phase p1">
+        <span class="phase-label">フェーズ1｜0〜1ヶ月</span>
+        <p class="phase-title">壊さない</p>
+        <p class="phase-sub">機械安全を最優先にする</p>
+        <ul>
+          <li>高さ調整</li>
+          <li>原点確認</li>
+          <li>ヘッド接触防止</li>
+          <li>低リスク出力の基本操作</li>
+        </ul>
+        <strong>合格基準</strong>
+        <ul>
+          <li>危険な状態を自分で止められる</li>
+          <li>基本出力を見守り付きで完了できる</li>
+        </ul>
+      </article>
+
+      <article class="phase p2">
+        <span class="phase-label">フェーズ2｜1〜3ヶ月</span>
+        <p class="phase-title">汚さない</p>
+        <p class="phase-sub">埃・インクダレを未然に防ぐ</p>
+        <ul>
+          <li>印刷前の埃除去</li>
+          <li>テーブル清掃</li>
+          <li>日常メンテナンス</li>
+          <li>異常の早期発見</li>
+        </ul>
+        <strong>合格基準</strong>
+        <ul>
+          <li>印刷前清掃を省略しない</li>
+          <li>インクダレ兆候に気づける</li>
+        </ul>
+      </article>
+
+      <article class="phase p3">
+        <span class="phase-label">フェーズ3｜3〜5ヶ月</span>
+        <p class="phase-title">迷わない</p>
+        <p class="phase-sub">素材・パス数・チケットを判断する</p>
+        <ul>
+          <li>素材ごとの特性理解</li>
+          <li>パス数選定</li>
+          <li>チケットマスター選定</li>
+          <li>品質とスピードの判断</li>
+        </ul>
+        <strong>合格基準</strong>
+        <ul>
+          <li>設定理由を説明できる</li>
+          <li>迷ったら相談できる</li>
+        </ul>
+      </article>
+
+      <article class="phase p4">
+        <span class="phase-label">フェーズ4｜5ヶ月目〜9月末</span>
+        <p class="phase-title">ブレない</p>
+        <p class="phase-sub">仕組みで品質を安定させる</p>
+        <ul>
+          <li>チェックリスト運用</li>
+          <li>週次評価</li>
+          <li>NG条件の明文化</li>
+          <li>最終単独テスト</li>
+        </ul>
+        <strong>合格基準</strong>
+        <ul>
+          <li>通常案件を単独完了できる</li>
+          <li>高リスク案件を勝手に進めない</li>
+        </ul>
+      </article>
+    </section>
+
+    <h2>2. フェーズ別：具体トレーニング内容</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>フェーズ</th>
+          <th>毎日30分でやること</th>
+          <th>週1回1時間でやること</th>
+          <th>確認ポイント</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 壊さない</strong></td>
+          <td>高さ・原点・ヘッド接触リスクを毎回声出し確認。低リスクの端材で基本操作を反復。</td>
+          <td>実機を使って「危険な状態」と「安全な状態」を比較。ヒヤリハットの口頭テスト。</td>
+          <td>止める判断ができるか。慌てず手順通り動けるか。</td>
+        </tr>
+        <tr>
+          <td><strong>2. 汚さない</strong></td>
+          <td>印刷前の埃除去、テーブル清掃、素材表面確認を固定手順化。</td>
+          <td>インクダレ事例を見せ、原因を「埃・清掃不足・メンテ不足」に分解して考える。</td>
+          <td>清掃を省略していないか。異常の兆候を見つけられるか。</td>
+        </tr>
+        <tr>
+          <td><strong>3. 迷わない</strong></td>
+          <td>本番前に「素材・目的・パス数・チケットマスター・リスク」を本人に言わせる。</td>
+          <td>素材別の設定比較。パス数違い・チケット違いの出力結果を見比べる。</td>
+          <td>設定を暗記ではなく理由で説明できるか。</td>
+        </tr>
+        <tr>
+          <td><strong>4. ブレない</strong></td>
+          <td>チェックリストを使って単独運用。指導者は最後に確認。</td>
+          <td>週次評価シートで振り返り。次週の重点課題を1つ決める。</td>
+          <td>通常案件を自走できるか。相談すべき場面で相談できるか。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. 判断フレーム：素材 × パス数 × チケットマスター</h2>
+    <section class="two-col">
+      <div class="box">
+        <h3>判断の順番</h3>
+        <ol>
+          <li><strong>素材は何か？</strong><br>塩ビ・ミラー・シースルー・その他特殊素材</li>
+          <li><strong>仕上がり要求は何か？</strong><br>濃さ・精細さ・透け感・色再現</li>
+          <li><strong>優先順位は何か？</strong><br>品質優先か、スピード優先か</li>
+          <li><strong>リスクは何か？</strong><br>インクダレ・乾燥不足・ヘッド接触・ゴミ噛み</li>
+          <li><strong>どのチケットマスターか？</strong><br>用途と素材に合っているか確認</li>
+        </ol>
+      </div>
+      <div class="box">
+        <h3>口頭確認テンプレ</h3>
+        <p>出力前に本人へ必ず質問する。</p>
+        <ul>
+          <li>「この素材の注意点は？」</li>
+          <li>「なぜそのパス数？」</li>
+          <li>「なぜそのチケットマスター？」</li>
+          <li>「今回の一番大きいリスクは？」</li>
+          <li>「相談が必要な条件に当てはまる？」</li>
+        </ul>
+      </div>
+    </section>
+
+    <h2>4. 出力前〜出力後チェックリスト</h2>
+    <section class="checklist">
+      <div class="check-card">
+        <h3>① 印刷前：壊さない</h3>
+        <label><input type="checkbox">素材の種類・裏表・サイズを確認した</label>
+        <label><input type="checkbox">素材の浮き・反り・段差を確認した</label>
+        <label><input type="checkbox">高さ調整を行った</label>
+        <label><input type="checkbox">原点位置を確認した</label>
+        <label><input type="checkbox">ヘッド接触リスクがないことを確認した</label>
+      </div>
+
+      <div class="check-card">
+        <h3>② 印刷前：汚さない</h3>
+        <label><input type="checkbox">テーブルを清掃した</label>
+        <label><input type="checkbox">素材表面の埃・ゴミを除去した</label>
+        <label><input type="checkbox">ヘッド周辺の汚れを確認した</label>
+        <label><input type="checkbox">試し吹き・ノズル状態を確認した</label>
+        <label><input type="checkbox">インクダレにつながる要因がないことを確認した</label>
+      </div>
+
+      <div class="check-card">
+        <h3>③ RIP設定：迷わない</h3>
+        <label><input type="checkbox">チケットマスターが用途に合っている</label>
+        <label><input type="checkbox">パス数の選定理由を説明できる</label>
+        <label><input type="checkbox">素材と設定が一致している</label>
+        <label><input type="checkbox">品質優先／スピード優先の判断ができている</label>
+        <label><input type="checkbox">過去トラブルと同じ条件ではない</label>
+      </div>
+
+      <div class="check-card">
+        <h3>④ 出力中・出力後：ブレない</h3>
+        <label><input type="checkbox">出力開始1分以内に状態確認した</label>
+        <label><input type="checkbox">擦れ・異音・ズレがない</label>
+        <label><input type="checkbox">インクダレ・ゴミ噛みがない</label>
+        <label><input type="checkbox">仕上がり品質を確認した</label>
+        <label><input type="checkbox">次工程に問題がない</label>
+      </div>
+    </section>
+
+    <h2>5. 必ず相談する条件</h2>
+    <section class="check-card danger">
+      <h3>この条件は勝手に進めない</h3>
+      <label><input type="checkbox">初めて使う素材</label>
+      <label><input type="checkbox">大判案件</label>
+      <label><input type="checkbox">高額案件</label>
+      <label><input type="checkbox">設定に迷いがある</label>
+      <label><input type="checkbox">過去トラブルと似ている条件</label>
+      <label><input type="checkbox">ヘッド接触・インクダレの可能性が少しでもある</label>
+    </section>
+
+    <h2>6. 週次評価シート</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>評価項目</th>
+          <th>◎ 自走</th>
+          <th>○ ほぼOK</th>
+          <th>△ 不安あり</th>
+          <th>× 未習得</th>
+          <th>コメント</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>機械安全</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td></tr>
+        <tr><td>清掃・埃除去</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td></tr>
+        <tr><td>メンテナンス習慣</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td></tr>
+        <tr><td>RIP設定</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td></tr>
+        <tr><td>パス数・チケット判断</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td></tr>
+        <tr><td>異常検知</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td></tr>
+        <tr><td>相談判断</td><td>□</td><td>□</td><td>□</td><td>□</td><td></td></tr>
+      </tbody>
+    </table>
+
+    <section class="two-col">
+      <div class="box">
+        <h3>今週の重点課題</h3>
+        <p>①＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</p>
+        <p>②＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</p>
+        <p>③＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</p>
+      </div>
+      <div class="box">
+        <h3>ミス・ヒヤリハット記録</h3>
+        <p>内容：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</p>
+        <p>原因：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</p>
+        <p>次回防止策：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</p>
+      </div>
+    </section>
+
+    <div class="quote">合言葉：掃除 → 設定 → 確認 → 出力</div>
+    <p class="small-note">運用ルール：最初の1ヶ月は必ず声出し確認。ミスが出たら「どのチェックで防げたか」に戻す。</p>
+
+    <div class="score-panel">
+      <strong id="scoreText">チェック進捗：0%</strong>
+      <div class="bar-wrap"><div class="bar" id="bar"></div></div>
+      <button class="reset-btn" onclick="resetChecks()">チェックをリセット</button>
+      <button class="print-btn" onclick="window.print()">印刷する</button>
+    </div>
+  </main>
+
+  <script>
+    const boxes = Array.from(document.querySelectorAll('input[type="checkbox"]'));
+    const scoreText = document.getElementById('scoreText');
+    const bar = document.getElementById('bar');
+
+    function updateScore() {
+      const checked = boxes.filter(box => box.checked).length;
+      const percent = boxes.length === 0 ? 0 : Math.round((checked / boxes.length) * 100);
+      scoreText.textContent = `チェック進捗：${percent}%（${checked}/${boxes.length}）`;
+      bar.style.width = percent + '%';
+    }
+
+    function resetChecks() {
+      boxes.forEach(box => box.checked = false);
+      updateScore();
+    }
+
+    boxes.forEach(box => box.addEventListener('change', updateScore));
+    updateScore();
+  </script>
+</body>
+</html>
